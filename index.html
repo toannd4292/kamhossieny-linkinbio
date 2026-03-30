@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kam Hossieny</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'TacticSans';
+    src: local('TacticSans-Ult'), local('Tactic Sans Ultra'), local('TacticSans Ultra');
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111313;
+    --surface-hover: #181c1c;
+    --border: rgba(1,253,244,0.08);
+    --border-hover: rgba(1,253,244,0.18);
+    --text: #f5f5f5;
+    --text-secondary: #8a9a9a;
+    --accent: #01fdf4;
+    --accent-dark: #00e0d8;
+    --accent-soft: rgba(1,253,244,0.10);
+    --accent-glow: rgba(1,253,244,0.22);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --heading-font: 'TacticSans', 'Archivo Black', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ambient {
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+    animation: ambientPulse 8s ease-in-out infinite;
+  }
+  @keyframes ambientPulse {
+    0%, 100% { opacity: 0.2; transform: translateX(-50%) scale(1); }
+    50% { opacity: 0.35; transform: translateX(-50%) scale(1.1); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  .profile {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .avatar-ring {
+    display: inline-block;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #007a6e, var(--accent));
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .avatar-ring::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-soft);
+    animation: ringPulse 3s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0; transform: scale(1.08); }
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    object-fit: cover;
+    display: block;
+  }
+
+  .profile h1 {
+    font-family: var(--heading-font);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .profile .handle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .profile .bio {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 340px;
+    margin: 0 auto 20px;
+  }
+  .bio .highlight {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .credentials {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(1,253,244,0.15);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  .socials {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .social-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .social-icon svg { width: 17px; height: 17px; fill: var(--text-secondary); transition: fill 0.3s ease; }
+  .social-icon:hover {
+    background: var(--accent-soft);
+    border-color: rgba(1,253,244,0.3);
+    transform: translateY(-2px);
+  }
+  .social-icon:hover svg { fill: var(--accent); }
+
+  .section-label {
+    font-family: var(--heading-font);
+    font-size: 11px; font-weight: 900;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 14px; padding-left: 4px;
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .stat { background: var(--surface); padding: 20px 12px; text-align: center; }
+  .stat-value {
+    font-family: var(--heading-font);
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .links { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+
+  .link-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none; color: var(--text);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .link-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent-soft), transparent);
+    transition: width 0.4s ease;
+  }
+  .link-card:hover::before { width: 100%; }
+  .link-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .link-card .icon-box {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .link-card .icon-box svg { width: 18px; height: 18px; }
+  .link-card .card-text { flex: 1; position: relative; z-index: 1; }
+  .link-card .card-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .link-card .card-sub { font-size: 11.5px; color: var(--text-secondary); }
+  .link-card .arrow { position: relative; z-index: 1; color: var(--text-secondary); transition: all 0.3s ease; flex-shrink: 0; }
+  .link-card:hover .arrow { color: var(--accent); transform: translateX(3px); }
+
+  .card-teal .icon-box { background: rgba(1,253,244,0.12); }
+  .card-teal .icon-box svg { fill: #01fdf4; }
+  .card-blue .icon-box { background: rgba(59,130,246,0.12); }
+  .card-blue .icon-box svg { fill: #3b82f6; }
+  .card-red .icon-box { background: rgba(239,68,68,0.12); }
+  .card-red .icon-box svg { fill: #ef4444; }
+  .card-green .icon-box { background: rgba(34,197,94,0.12); }
+  .card-green .icon-box svg { fill: #22c55e; }
+  .card-orange .icon-box { background: rgba(249,115,22,0.12); }
+  .card-orange .icon-box svg { fill: #f97316; }
+
+  .lead-magnet {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(1,253,244,0.15);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease 0.32s both;
+    background: var(--surface);
+  }
+
+  .lead-header {
+    padding: 28px 22px 24px;
+    background: linear-gradient(135deg, rgba(1,253,244,0.08), rgba(1,253,244,0.02));
+    text-align: center;
+  }
+  .lead-header .lead-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    background: rgba(1,253,244,0.12);
+    border: 1px solid rgba(1,253,244,0.2);
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .lead-header h2 {
+    font-family: var(--heading-font);
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .lead-header .lead-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .lead-items { padding: 0 22px; }
+  .lead-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .lead-item:last-child { border-bottom: none; }
+
+  .lead-item .lead-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba(1,253,244,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--heading-font);
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .lead-item .lead-text h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .lead-item .lead-text p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .lead-form {
+    padding: 20px 22px 24px;
+    background: linear-gradient(180deg, transparent, rgba(1,253,244,0.04));
+  }
+  /* Kit form dark theme overrides */
+  .lead-form .formkit-form { max-width: 100% !important; }
+  .lead-form .formkit-form [data-style="clean"] { padding: 0 !important; }
+  .lead-form .formkit-fields {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+  }
+  .lead-form .formkit-field { flex: 1 1 auto !important; margin: 0 !important; }
+  .lead-form .formkit-input {
+    background: rgba(255,255,255,0.04) !important;
+    border: 1px solid rgba(1,253,244,0.15) !important;
+    border-radius: 100px !important;
+    color: #f5f5f5 !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 13px !important;
+    padding: 12px 16px !important;
+    transition: border-color 0.3s ease !important;
+  }
+  .lead-form .formkit-input:focus {
+    border-color: #01fdf4 !important;
+    outline: none !important;
+  }
+  .lead-form .formkit-input::placeholder {
+    color: rgba(138,154,154,0.6) !important;
+    opacity: 1 !important;
+  }
+  .lead-form .formkit-submit {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 100px !important;
+    overflow: hidden !important;
+  }
+  .lead-form .formkit-submit > span {
+    background-color: #01fdf4 !important;
+    color: #0a0a0a !important;
+    font-family: var(--heading-font) !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    padding: 13px 22px !important;
+    border-radius: 100px !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap !important;
+  }
+  .lead-form .formkit-submit:hover > span {
+    background-color: #33fdf6 !important;
+    box-shadow: 0 8px 24px rgba(1,253,244,0.3) !important;
+  }
+  .lead-form .formkit-alert-success {
+    background: rgba(1,253,244,0.1) !important;
+    border-color: rgba(1,253,244,0.3) !important;
+    color: #01fdf4 !important;
+    border-radius: 10px !important;
+  }
+  .lead-form .formkit-alert-error {
+    background: rgba(239,68,68,0.1) !important;
+    border-color: rgba(239,68,68,0.3) !important;
+    color: #ef4444 !important;
+    border-radius: 10px !important;
+  }
+  .lead-form .formkit-powered-by-convertkit-container { display: none !important; }
+  .lead-form .form-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    opacity: 0.7;
+  }
+  @media (max-width: 480px) {
+    .lead-form .formkit-fields {
+      flex-wrap: wrap !important;
+    }
+    .lead-form .formkit-field,
+    .lead-form .formkit-submit {
+      flex: 1 0 100% !important;
+    }
+  }
+
+  .embed-block {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+  .embed-header {
+    padding: 16px 18px;
+    background: var(--surface);
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .embed-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .embed-header span {
+    font-family: var(--heading-font);
+    font-size: 11px; font-weight: 900;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .embed-body {
+    padding: 24px 18px;
+    background: linear-gradient(180deg, var(--surface), rgba(1,253,244,0.03));
+  }
+  .embed-body .quote {
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .embed-body .quote-attr { font-size: 12px; color: var(--text-secondary); }
+
+  .footer {
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.8s ease 0.55s both;
+  }
+  .footer p {
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .links .link-card:nth-child(1) { animation: fadeUp 0.6s ease 0.36s both; }
+  .links .link-card:nth-child(2) { animation: fadeUp 0.6s ease 0.40s both; }
+  .links .link-card:nth-child(3) { animation: fadeUp 0.6s ease 0.44s both; }
+  .links .link-card:nth-child(4) { animation: fadeUp 0.6s ease 0.48s both; }
+  .links .link-card:nth-child(5) { animation: fadeUp 0.6s ease 0.52s both; }
+
+  @media (max-width: 480px) {
+    .container { padding: 36px 16px 60px; }
+    .profile h1 { font-size: 24px; }
+    .stat-value { font-size: 20px; }
+    .embed-body .quote { font-size: 15px; }
+    .lead-header h2 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient"></div>
+
+<div class="container">
+
+  <!-- PROFILE -->
+  <div class="profile">
+    <div class="avatar-ring">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Kam Hossieny">
+    </div>
+    <h1>Kam Hossieny</h1>
+    <div class="handle">@kamhossieny</div>
+    <p class="bio">
+      Founder of <span class="highlight">Solvexmedia</span> — the #1 ranked CRO agency. Ex-Deloitte. Built &amp; exited a 7-figure e-commerce brand. I help brands convert more.
+    </p>
+  </div>
+
+  <!-- CREDENTIALS -->
+  <div class="credentials">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      #1 CRO Agency
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+      Ex-Deloitte
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+      300+ Brands
+    </div>
+  </div>
+
+  <!-- SOCIAL ICONS (YouTube, LinkedIn, X, Instagram only) -->
+  <div class="socials">
+    <a href="https://www.instagram.com/kamhossieny/?hl=en" target="_blank" class="social-icon" title="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@kamhossieny" target="_blank" class="social-icon" title="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/kam-hossieny" target="_blank" class="social-icon" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://x.com/kamhossieny" target="_blank" class="social-icon" title="X / Twitter">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-value">$100M+</div>
+      <div class="stat-label">Revenue Driven</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">300+</div>
+      <div class="stat-label">Brands Optimized</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">#1</div>
+      <div class="stat-label">CRO on Clutch</div>
+    </div>
+  </div>
+
+  <!-- LEAD MAGNET -->
+  <div class="section-label" style="animation: fadeUp 0.6s ease 0.3s both;">Free Resources</div>
+  <div class="lead-magnet">
+    <div class="lead-header">
+      <div class="lead-badge">&#x1f513; Free Instant Access</div>
+      <h2>The Ultimate CRO Toolkit</h2>
+      <p class="lead-sub">Everything you need to 2–4x your conversion rate</p>
+    </div>
+
+    <div class="lead-items">
+      <div class="lead-item">
+        <div class="lead-num">1</div>
+        <div class="lead-text">
+          <h4>300+ Conversion Point Checklist</h4>
+          <p>Every element on your site that impacts whether visitors buy — or bounce.</p>
+        </div>
+      </div>
+      <div class="lead-item">
+        <div class="lead-num">2</div>
+        <div class="lead-text">
+          <h4>15 Step-By-Step Website Optimization Guide</h4>
+          <p>The exact playbook we use to optimize stores doing $1M–$50M+/yr.</p>
+        </div>
+      </div>
+      <div class="lead-item">
+        <div class="lead-num">3</div>
+        <div class="lead-text">
+          <h4>CRO Mastercourse</h4>
+          <p>Full video training on funnels, landing pages, and buyer psychology.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lead-form">
+      <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+      <form action="https://app.kit.com/forms/9262845/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9262845" data-uid="36fa1ead5b" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800">
+        <div data-style="clean">
+          <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+          <div data-element="fields" data-stacked="false" class="seva-fields formkit-fields">
+            <div class="formkit-field">
+              <input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email">
+            </div>
+            <button data-element="submit" class="formkit-submit formkit-submit">
+              <div class="formkit-spinner"><div></div><div></div><div></div></div>
+              <span>Get Free Access</span>
+            </button>
+          </div>
+        </div>
+      </form>
+      <p class="form-note">Join 10,000+ brand builders. No spam, ever.</p>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="section-label" style="animation: fadeUp 0.6s ease 0.34s both;">Links</div>
+  <div class="links">
+
+    <a href="https://solvexmedia.com/" target="_blank" class="link-card card-teal">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5" fill="none" stroke="#01fdf4" stroke-width="2"/><path d="M2 12l10 5 10-5" fill="none" stroke="#01fdf4" stroke-width="2"/><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Solvexmedia</div>
+        <div class="card-sub">#1 CRO &amp; Conversion Agency</div>
+      </div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://calendly.com/kam-hossieny/more-conversions-kam" target="_blank" class="link-card card-blue">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Free CRO Consultation</div>
+        <div class="card-sub">30-min strategy call — valued at $500</div>
+      </div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://www.youtube.com/@kamhossieny" target="_blank" class="link-card card-red">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">YouTube</div>
+        <div class="card-sub">CRO breakdowns &amp; e-commerce growth</div>
+      </div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://solvexmedia.com/pages/case-studies" target="_blank" class="link-card card-green">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" fill="none" stroke="#22c55e" stroke-width="2"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Case Studies</div>
+        <div class="card-sub">Real results from real brands</div>
+      </div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <a href="https://calendly.com/kam-hossieny/more-conversions-kam" target="_blank" class="link-card card-orange">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" fill="none" stroke="#f97316" stroke-width="2"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-title">Work With Me</div>
+        <div class="card-sub">Partnerships, speaking &amp; collabs</div>
+      </div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+  </div>
+
+  <!-- QUOTE EMBED -->
+  <div class="section-label" style="animation: fadeUp 0.6s ease 0.55s both;">Featured</div>
+  <div class="embed-block">
+    <div class="embed-header">
+      <div class="embed-dot"></div>
+      <span>Client Testimonial</span>
+    </div>
+    <div class="embed-body">
+      <div class="quote">"Kam is truly 1/1 — he understands every layer of the marketing funnel and came in and completely changed the trajectory of our business."</div>
+      <div class="quote-attr">— Taj Meeran, Medterra</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Kam Hossieny</p>
+  </div>
+
+</div>
+
+</body>
+</html>
